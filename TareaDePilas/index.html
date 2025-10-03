@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversión Infija ↔ Postfija / Prefija</title>
+  <style>
+    /* estilo general */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 50px 20px;
+      color: #333;
+    }
+
+    h1 {
+      color: #fff;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    input {
+      padding: 12px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      width: 300px;
+      max-width: 90%;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 8px #66a6ff;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin-top: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff7e5f;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      background-color: #feb47b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    }
+
+    .resultado {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      width: 400px;
+      max-width: 90%;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .resultado p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .resultado span {
+      color: #ff7e5f;
+      font-weight: bold;
+    }
+  </style>
+
+  <script type="module">
+    import Convertidor from './convertidor.js';
+
+    window.convertir = function() {
+      let expresion = document.getElementById("expresion").value;
+      let conv = new Convertidor();
+      let postfija = conv.aPostfija(expresion);
+      let prefija = conv.aPrefija(expresion);
+
+      document.getElementById("infija").textContent = expresion;
+      document.getElementById("postfija").textContent = postfija;
+      document.getElementById("prefija").textContent = prefija;
+    }
+  </script>
+</head>
+<body>
+  <h1>Conversión Infija a Postfija / Prefija</h1>
+  <input type="text" id="expresion" placeholder="Escribe la expresión infija (ej: A+B*C)">
+  <br>
+  <button onclick="convertir()">Convertir</button>
+  <div class="resultado">
+    <p><b>Infija:</b> <span id="infija"></span></p>
+    <p><b>Postfija:</b> <span id="postfija"></span></p>
+    <p><b>Prefija:</b> <span id="prefija"></span></p>
+  </div>
+</body>
+</html>
